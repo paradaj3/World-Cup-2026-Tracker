@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>2026 FIFA World Cup Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="title-wrap">
+        <h1>2026 FIFA WORLD CUP <span></span> TRACKER</h1>
+        <p>Win = 3 pts | Draw = 1 pt | Loss = 0 pts | Green = qualify | Amber = possible 3rd | Red = eliminated</p>
+      </div>
+      <div class="toolbar" aria-label="Tournament controls">
+        <button id="printBtn" type="button">Print Tracker</button>
+        <button id="resetBtn" type="button" class="danger">Reset Tournament</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="summary-strip" aria-label="Tournament summary">
+        <div>
+          <strong id="enteredCount">0</strong>
+          <span>Group scores entered</span>
+        </div>
+        <div>
+          <strong id="qualifiedCount">0</strong>
+          <span>Teams qualified</span>
+        </div>
+        <div>
+          <strong id="championName">TBD</strong>
+          <span>Projected champion</span>
+        </div>
+      </section>
+
+      <nav class="jump-nav" aria-label="Page sections">
+        <a href="#groups">Groups</a>
+        <a href="#third-place">3rd Place</a>
+        <a href="#bracket">Bracket</a>
+        <a href="#notes">Rules</a>
+      </nav>
+
+      <section id="groups" class="section-block">
+        <div class="section-title">
+          <h2>Group Stage</h2>
+          <p>June 11 - June 27, 2026 | USA / Canada / Mexico</p>
+        </div>
+        <div id="groupsGrid" class="groups-grid"></div>
+      </section>
+
+      <section id="third-place" class="section-block">
+        <div class="section-title">
+          <h2>Best Third-Place Teams</h2>
+          <p>Top eight advance to the Round of 32.</p>
+        </div>
+        <div class="table-shell">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Team</th>
+                <th>Group</th>
+                <th>Pts</th>
+                <th>GD</th>
+                <th>GF</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="thirdPlaceBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="bracket" class="section-block">
+        <div class="section-title">
+          <h2>Knockout Bracket</h2>
+          <p>Enter knockout scores. If a match is tied, choose the winner to advance.</p>
+        </div>
+        <div id="bracketGrid" class="bracket-grid"></div>
+      </section>
+
+      <section id="notes" class="rules-card">
+        <h2>Tracker Rules</h2>
+        <p>The tracker ranks group teams by points, head-to-head points, head-to-head goal difference, head-to-head goals scored, overall goal difference, overall goals scored, fair play score, then FIFA ranking fallback. Best third-place teams are ranked by points, goal difference, goals scored, fair play score, then FIFA ranking fallback.</p>
+        <p>Fair play is optional because it cannot be calculated from scores alone. Lower conduct deductions are better; leave the field at 0 unless you want to model cards. If a knockout score is tied, use the winner selector to represent penalties.</p>
+      </section>
+    </main>
+
+    <template id="groupTemplate">
+      <article class="group-card">
+        <header class="group-header">
+          <div class="group-label">
+            <span class="group-letter"></span>
+            <strong></strong>
+          </div>
+          <span>FIFA WORLD CUP 2026</span>
+        </header>
+        <div class="matches">
+          <h3>MATCHES</h3>
+          <div class="match-head">
+            <span>Date</span>
+            <span>Match</span>
+            <span>Score</span>
+          </div>
+          <div class="match-list"></div>
+        </div>
+        <div class="standings">
+          <h3>STANDINGS</h3>
+          <div class="standings-head">
+            <span>Team</span>
+            <span>Pts</span>
+            <span>GD</span>
+            <span>GF</span>
+            <span>FP</span>
+          </div>
+          <div class="standings-list"></div>
+        </div>
+      </article>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
